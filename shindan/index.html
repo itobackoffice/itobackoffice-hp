@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>バックオフィスタイプ診断</title>
+<meta name="claude:search" content="10問のかんたんな質問に答えると、経理・営業事務・労務・総務・情シス（仕組みづくり）の5タイプのどれに近いかを割合で出す診断です。ふだんの生活の場面のイラストを見ながら答えを選び、最後に「〇〇寄りの〇〇タイプ」とキャラクターのイラスト、5タイプの割合のバーが出ます。性格診断、タイプ診断、事務員診断。">
+<meta name="description" content="10問で分かる！あなたは経理・営業事務・労務・総務・情シスのどのタイプ？">
+<meta property="og:title" content="バックオフィスタイプ診断｜あなたは何寄りの何タイプ？">
+<meta property="og:description" content="10問で分かる！経理・営業事務・労務・総務・情シス（仕組みづくり）の5タイプ診断">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itobackoffice.com/shindan/">
+<meta property="og:image" content="https://itobackoffice.com/shindan/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://itobackoffice.com/shindan/ogp.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#231912);--card:light-dark(#fff,#33251b);--ink:light-dark(#492b18,#f6e9dc);--sub:light-dark(#7a5a44,#cdb6a2);--or:#e8742a;--line:light-dark(#ecdccb,#4a382b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--or);color:#fff;font-weight:800;font-size:19px;box-shadow:0 4px 0 #b9541a}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b9541a}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+#start{text-align:center}
+.tag{display:inline-block;background:var(--or);color:#fff;font-weight:800;border-radius:999px;padding:4px 16px;font-size:14px}
+#start h1{font-size:clamp(34px,9vw,48px);margin:14px 0 6px}
+#start .lead{color:var(--sub);margin:0 0 6px}
+@media(min-height:700px){#start{padding-top:4vh}}
+.five{display:flex;justify-content:center;align-items:flex-end;margin:6px -12px 18px}
+.five div{flex:1 1 0;margin:0 -3%}
+.five img{width:100%;height:auto;display:block}
+.five span{display:block;font-size:13px;font-weight:800;margin-top:2px}
+.note{font-size:14px;color:var(--sub);margin:14px 0 0}
+</style>
+<section id="start">
+  <span class="tag">全10問・2分くらい</span>
+  <h1>バックオフィス<br>タイプ診断</h1>
+  <p class="lead">ふだんのあなたの行動から、<br>5つのタイプのどれに近いかを割合で出します。</p>
+  <div class="five" id="five"></div>
+  <button class="btn" id="go">診断をはじめる</button>
+  <p class="note">事務の仕事をしていない人もできます</p>
+</section>
+
+<style>
+#quiz .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+#quiz .bar i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+#quiz .num{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin:8px 0 10px}
+#quiz .num button{border:0;background:none;color:var(--sub);text-decoration:underline;padding:0;min-height:32px}
+#qimg{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;display:block;background:var(--line)}
+#qtext{font-size:clamp(21px,5.6vw,26px);margin:16px 0 14px}
+#opts{display:grid;gap:10px}
+#opts button{min-height:56px;text-align:left;padding:12px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.45}
+#opts button:hover{border-color:var(--or)}
+</style>
+<section id="quiz" hidden>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="num"><span id="qnum"></span><button id="back">ひとつ前にもどる</button></div>
+  <img id="qimg" alt="">
+  <h2 id="qtext"></h2>
+  <div id="opts"></div>
+</section>
+
+<style>
+#result{text-align:center}
+#result .you{color:var(--sub);margin:0}
+#rtitle{font-size:clamp(28px,7.6vw,40px);margin:4px 0 2px}
+#rcatch{font-weight:800;color:var(--or);margin:0 0 6px}
+#rimg{width:min(68%,300px);height:auto;display:block;margin:0 auto}
+.card{background:var(--card);border-radius:20px;padding:20px 18px;margin:16px 0;text-align:left}
+.card h3{font-size:18px;margin-bottom:10px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:5.4em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;font-weight:800}
+.row b{display:block;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.row b i{display:block;height:100%;border-radius:9px}
+.row span:last-child{text-align:right}
+.card ul{margin:0;padding-left:1.2em}
+.card li{margin:4px 0}
+.card p{margin:0}
+.ito{border:2px dashed var(--or)}
+.share{display:grid;gap:10px;margin:18px 0}
+.btn2{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);background:transparent;font-weight:800;text-decoration:none}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:9}
+#modal div{background:var(--card);border-radius:20px;padding:16px;max-width:420px;width:100%}
+#modal img{width:100%;height:auto;border-radius:12px;display:block}
+#modal p{margin:10px 0;font-size:15px}
+.foot{font-size:14px;color:var(--sub);text-align:center;margin-top:24px}
+.foot a{color:var(--ink)}
+</style>
+<section id="result" hidden>
+  <p class="you">あなたは…</p>
+  <h2 id="rtitle"></h2>
+  <p id="rcatch"></p>
+  <img id="rimg" alt="">
+  <div class="card"><h3>5タイプの割合</h3><div class="rows" id="rows"></div></div>
+  <div class="card"><p id="rdesc"></p></div>
+  <div class="card"><h3>このタイプのあるある</h3><ul id="raru"></ul></div>
+  <div class="card ito"><h3>いとうから、ひとこと</h3><p id="rtip"></p></div>
+  <div class="share">
+    <button class="btn" id="imgshare">結果の画像をつけてシェア</button>
+    <a class="btn2" id="xshare" href="#" target="_blank" rel="noopener">Xでシェア（リンクだけ）</a>
+    <button class="btn2" id="copy">結果の文をコピー</button>
+    <button class="btn2" id="again">もう一度やる</button>
+  </div>
+  <div class="card" style="text-align:center">
+    <h3>あなたの会社の「めんどくさい」、<br>仕組みにしませんか？</h3>
+    <p style="margin:8px 0 14px">経理・事務の仕組みづくりの<br>無料オンライン相談（30分）は<br>公式LINEから受け付けています</p>
+    <a class="btn" href="https://line.me/R/ti/p/@575femky" target="_blank" rel="noopener" style="line-height:56px;text-decoration:none;background:#06c755;box-shadow:0 4px 0 #04913f">公式LINEで相談する</a>
+  </div>
+  <p class="foot">作った人：<a href="https://itobackoffice.com" target="_blank" rel="noopener">いとう｜バックオフィスプロ</a><br><a href="https://note.com/itobackoffice" target="_blank" rel="noopener">note</a>でも事務のあるあると仕組みづくりを書いています</p>
+</section>
+<div id="modal" hidden><div><img id="mimg" alt="診断結果の画像"><p>画像を長押しして保存し、Xなどに貼ってシェアしてください。</p><a class="btn2" id="mx" href="#" target="_blank" rel="noopener">Xを開く</a><button class="btn2" id="mclose" style="width:100%;margin-top:10px">閉じる</button></div></div>
+
+</main>
+<script>
+{
+const T={
+keiri:{n:'経理',c:'#5b9bd5',img:'img/keiri.webp',catch:'1円のズレも見逃さない、会社の金庫番',
+ d:'数字がピタッと合うと、気持ちいい。あなたは経理タイプです。みんなが「だいたいでいいよ」と言うところで、最後まできっちり確かめられる人。あなたがいるから、会社のお金は今日も迷子になりません。',
+ a:['レシートを見ると、つい合計を確かめてしまう','割り勘は1円単位まで計算したい','「領収証ある？」が口ぐせ'],
+ t:'確認が得意な人ほど、確認を仕組みに任せるとラクになります。「人が全部チェックする」から「仕組みがチェックして、人は最後に見るだけ」へ。'},
+eigyo:{n:'営業事務',c:'#c9a27e',img:'img/eigyo.webp',catch:'みんなの「早いね！」を集める、つなぎ役',
+ d:'連絡が来たらすぐ返す、気づいたらすぐ動く。あなたは営業事務タイプです。お客さんと社内のあいだに立って、話をスムーズに回せる人。あなたが返事をすると、仕事が前に進みます。',
+ a:['既読をつけたまま放っておけない','電話に出ると声がワントーン高くなる','「〇〇さんに聞いてみます」で、だいたい解決する'],
+ t:'返事が早い人ほど、同じ質問に何度も答えています。よくある質問をまとめたり、決まった連絡を自動にしたりすると、もっと早くなります。'},
+romu:{n:'労務',c:'#c48b9f',img:'img/romu.webp',catch:'みんなが安心して働ける場所をつくる人',
+ d:'人のことをよく見ていて、困っている人にすぐ気づける。あなたは労務タイプです。公平なルールを作って、みんなが働きやすい場所を守れる人。新しく入った人が最初にほっとするのは、あなたのおかげかも。',
+ a:['「あの人、最近元気ないな」にすぐ気づく','カレンダーに人の予定まで書き込んでいる','「書類、まだですか？」を言うのがちょっとつらい'],
+ t:'書類集めや「まだですか？」の声かけは、フォームと自動のお知らせに任せられます。そのぶん、人と向き合う時間を増やしましょう。'},
+somu:{n:'総務',c:'#e8742a',img:'img/somu.webp',catch:'言われる前に整えておく、会社の何でも屋',
+ d:'気づいたら準備ができている、困ったときに必要なものが出てくる。あなたは総務タイプです。まわりが気づく前に先回りして、場をととのえられる人。「あなたがいると安心」と思われています。',
+ a:['カバンの中に絆創膏とお菓子が入っている','備品は切れる前に注文している','イベントの片付けで最後まで残っている'],
+ t:'備品の残りや「どこに何がある？」は、表とチャットで見える化できます。あなたしか知らない状態をなくすと、休みもとりやすくなります。'},
+joshi:{n:'情シス',c:'#5a5a78',img:'img/joshi.webp',catch:'同じことは二度やらない、仕組みづくりの人',
+ d:'「これ、自動でできない？」が口ぐせ。あなたは情シス（仕組みづくり）タイプです。めんどくさいことを、みんなのために仕組みに変えられる人。あなたが作ったものは、あなたがいないときも会社を助けています。',
+ a:['3回目の作業で「自動にしよう」と思う','「なんか動かない」で呼ばれる','作った仕組みが動いているのを、こっそり見て喜ぶ'],
+ t:'作った仕組みは、「ちゃんと動いているか」を見張る仕組みとセットに。作り方をメモに残しておくと、ほかの人にも任せられます。'}
+};
+const K=['keiri','eigyo','romu','somu','joshi'];
+const Q=[
+['友だちと旅行。あなたの係は？',['立て替えたお金を、最後にきっちり割り勘','お店や宿の予約と、みんなへの連絡','全員が楽しめているか、疲れていないか気にする','絆創膏・充電器・お菓子…なんでも持ってくる','共有アルバムと割り勘アプリを用意する']],
+['冷蔵庫を開けたら、いつもの自分は？',['賞味期限が近い順に並んでいる','人が来てもすぐ出せる飲み物がある','家族それぞれの好きなものが入っている','調味料のストックが切れたことがない','ネットスーパーの定期便で、勝手に届く']],
+['グループLINEで、あなたはどの人？',['日程と金額を、最後にまとめて送る人','既読になったら、すぐ返す人','返事がない子に、個別で声をかける人','「当日の持ち物はこれね」と送る人','投票機能で日程を決めようとする人']],
+['家電が壊れた。まずやることは？',['保証書とレシートを探す','メーカーに電話して、いつ直るか聞く','家族に「しばらく使えないよ」と伝える','とりあえず代わりのものを用意する','型番で検索して、自分で直す方法を調べる']],
+['レジで、ちょっとうれしいのは？',['おつりが出ないように、ぴったり払えたとき','店員さんと少し会話がはずんだとき','後ろの人に「お先にどうぞ」ができたとき','エコバッグにきれいに詰められたとき','セルフレジで最速で終わったとき']],
+['年末の大掃除。あなたは？',['何にいくら使ったか、レシートも整理する','粗大ごみの回収を、すぐ予約する','家族に担当を割り振る','気づいたら全部の部屋を片付けている','お掃除ロボットに任せて、来年からラクする方法を考える']],
+['友だちに相談されたら？',['まず事実を整理して、数字で考える','すぐに「じゃあ〇〇さんに聞いてみよう」とつなぐ','とにかく最後まで話を聞く','相談の前に、お茶とお菓子を出す','「それ、毎回起きるなら仕組みで防げるよ」と言う']],
+['同じ作業を3回やったとき、思うのは？',['3回とも結果が同じか、確認しよう','これ、ほかの人も困ってないかな','みんなでやり方をそろえたほうがいいかも','道具を置く場所を決めておこう','4回目はやらない。自動にする']],
+['社長が「これ、できるでしょ？」と言ってきた。まず思うのは？',['それ、いくらかかりますか…','相手には、いつまでに返事すればいい？','それ、誰の仕事になるんだろう','準備するものは何だろう','…それ、自動でできるかも']],
+['忘年会の幹事チーム。やりたい係は？',['会費の計算と精算','お店の予約とやり取り','出欠の確認と、来られない人へのフォロー','景品と会場の準備','出欠フォームと集計を自動にする']]
+];
+const $=id=>document.getElementById(id);
+const URL_='https://itobackoffice.com/shindan/';
+let i=0,ans=[],order=[];
+$('five').innerHTML=K.map(k=>`<div><img src="${T[k].img}" alt="${T[k].n}タイプ" loading="eager"><span>${T[k].n}</span></div>`).join('');
+const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+const show=v=>{for(const s of ['start','quiz','result'])$(s).hidden=s!==v;window.scrollTo(0,0)};
+function ask(){
+  const q=Q[i];order=shuffle([0,1,2,3,4]);
+  $('prog').style.width=(i/Q.length*100)+'%';
+  $('qnum').textContent=`Q${i+1} / ${Q.length}`;
+  $('back').hidden=i===0;
+  $('qimg').src=`img/q${String(i+1).padStart(2,'0')}.webp`;
+  $('qtext').textContent=q[0];
+  $('opts').innerHTML=order.map(o=>`<button data-o="${o}">${q[1][o]}</button>`).join('');
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[i]=+b.dataset.o;i++;if(i<Q.length)ask();else result()});
+$('back').addEventListener('click',()=>{if(i>0){i--;ask()}});
+$('go').addEventListener('click',()=>{i=0;ans=[];show('quiz');ask()});
+$('again').addEventListener('click',()=>{i=0;ans=[];show('quiz');ask()});
+let shareText='',shareURL=URL_,last=null;
+function result(){
+  const cnt=K.map((k,j)=>ans.filter(a=>a===j).length);
+  const rank=K.map((k,j)=>j).sort((a,b)=>cnt[b]-cnt[a]||a-b);
+  const m=K[rank[0]],s=K[rank[1]];
+  const pure=cnt[rank[0]]===Q.length;const slug=pure?m:m+'-'+s;shareURL=URL_+'r/'+slug+'.html';
+  const title=pure?`生粋の${T[m].n}タイプ`:`${T[s].n}寄りの${T[m].n}タイプ`;last={m,title,rank,cnt};
+  $('rtitle').textContent=title;$('rtitle').style.color=T[m].c;
+  $('rcatch').textContent=T[m].catch;
+  $('rimg').src=T[m].img;$('rimg').alt=T[m].n+'タイプのイラスト';
+  $('rows').innerHTML=rank.map(j=>`<div class="row"><span>${T[K[j]].n}</span><b><i style="width:${cnt[j]*10}%;background:${T[K[j]].c}"></i></b><span>${cnt[j]*10}%</span></div>`).join('');
+  $('rdesc').textContent=T[m].d;
+  $('raru').innerHTML=T[m].a.map(x=>`<li>${x}</li>`).join('');
+  $('rtip').textContent=T[m].t;
+  shareText=`私は「${title}」でした！\n${rank.slice(0,3).map(j=>`${T[K[j]].n}${cnt[j]*10}%`).join('・')}\n#バックオフィスタイプ診断`;
+  $('xshare').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent(shareURL);
+  $('mx').href=$('xshare').href;
+  show('result');
+}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText+'\n'+shareURL);$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='結果の文をコピー',1800)});
+const loadImg=src=>new Promise((ok,ng)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ng;im.src=src});
+async function makeCard(){
+  const {m,title,rank,cnt}=last,W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const FF='"M PLUS Rounded 1c",sans-serif';
+  try{await document.fonts.load('800 60px "M PLUS Rounded 1c"',title+T[m].catch+'バックオフィスタイプ診断私は…経理営業事務労務総務情シス0123456789%itobackoffice.com/shindan')}catch(e){}
+  g.fillStyle='#fbf6ef';g.fillRect(0,0,W,H);
+  const fit=(t,size,max)=>{do{g.font=`800 ${size}px ${FF}`;size-=2}while(g.measureText(t).width>max&&size>24)};
+  g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='#e8742a';const tag='バックオフィスタイプ診断';g.font=`800 40px ${FF}`;const tw=g.measureText(tag).width+60;
+  g.beginPath();g.roundRect((W-tw)/2,50,tw,70,35);g.fill();g.fillStyle='#fff';g.fillText(tag,W/2,86);
+  g.fillStyle='#492b18';g.font=`800 44px ${FF}`;g.fillText('私は…',W/2,175);
+  g.fillStyle=T[m].c;fit(title,96,W-80);g.fillText(title,W/2,265);
+  g.fillStyle='#492b18';fit(T[m].catch,40,W-80);g.fillText(T[m].catch,W/2,350);
+  const ch=await loadImg(T[m].img);const ih=820,iw=ch.width*ih/ch.height;
+  g.fillStyle='#fff';g.beginPath();g.arc(270,830,250,0,7);g.fill();
+  g.drawImage(ch,270-iw/2,410,iw,ih);
+  g.textAlign='left';let y=520;
+  for(const j of rank){const k=K[j];g.fillStyle='#492b18';g.font=`800 40px ${FF}`;g.fillText(T[k].n,560,y);
+    g.textAlign='right';g.fillText(cnt[j]*10+'%',1040,y);g.textAlign='left';
+    g.fillStyle='#ecdccb';g.beginPath();g.roundRect(560,y+34,480,26,13);g.fill();
+    if(cnt[j]){g.fillStyle=T[k].c;g.beginPath();g.roundRect(560,y+34,Math.max(26,480*cnt[j]/10),26,13);g.fill()}
+    y+=140}
+  g.fillStyle='#492b18';g.fillRect(0,H-110,W,110);g.fillStyle='#fff';g.textAlign='center';g.font=`800 40px ${FF}`;g.fillText('あなたは何タイプ？ itobackoffice.com/shindan',W/2,H-55);
+  return c;
+}
+$('imgshare').addEventListener('click',async()=>{
+  const b=$('imgshare');b.textContent='画像を作っています…';
+  try{const c=await makeCard();const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    const file=new File([blob],'backoffice-type.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:shareText+'\n'+shareURL})}catch(e){}}
+    else{$('mimg').src=c.toDataURL('image/png');$('modal').hidden=false}
+  }catch(e){}
+  b.textContent='結果の画像をつけてシェア';
+});
+$('mclose').addEventListener('click',()=>$('modal').hidden=true);
+}
+</script>
+</body>
+</html>

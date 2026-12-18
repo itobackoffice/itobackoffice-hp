@@ -337,6 +337,7 @@ footer a{color:var(--muted);font-weight:700;text-decoration:none;padding:6px 0;d
       <a href="#price">料金の目安</a>
       <a href="#articles">記事</a>
       <a href="#manga">漫画</a>
+      <a href="#play">遊ぶ</a>
       <a href="#profile">プロフィール</a>
       <a class="nav-cta" href="https://line.me/R/ti/p/@575femky" target="_blank" rel="noopener">LINEで無料相談</a>
     </nav>
@@ -649,11 +650,38 @@ footer a{color:var(--muted);font-weight:700;text-decoration:none;padding:6px 0;d
     </div>
   </section>
 
-  <!-- プロフィール -->
-  <section id="profile" class="alt">
+  <!-- 遊べるもの -->
+  <section id="play" class="alt">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no"><b>08</b>PROFILE</span>
+        <span class="no"><b>08</b>PLAY</span>
+        <h2>遊べるもの</h2>
+        <p>AIと一緒に作った、ちょっと遊べるページです。結果は画像つきでシェアできます。</p>
+      </div>
+      <div class="articles">
+        <a class="article" href="shindan/" target="_blank" rel="noopener">
+          <span class="thumb"><img src="img/play_shindan.jpg" alt="5人の事務員さんのイラストと「バックオフィスタイプ診断」の文字" width="800" height="450" loading="lazy"><span class="cat">診断</span></span>
+          <span class="body">
+          <h3>バックオフィスタイプ診断</h3>
+          <p>生活の場面の質問に答えると、経理・営業事務・労務・総務・情シスのどれ寄りかが分かります。</p>
+          <span class="more">診断してみる →</span></span>
+        </a>
+        <a class="article" href="https://itobackoffice.github.io/omikuji/" target="_blank" rel="noopener">
+          <span class="thumb"><img src="img/play_omikuji.jpg" alt="着物のねいろとおみくじの筒、大吉の札のイラスト" width="800" height="450" loading="lazy"><span class="cat">おみくじ</span></span>
+          <span class="body">
+          <h3>ねいろとテレビくんの 2027年 仕事運おみくじ</h3>
+          <p>元日0時オープン。ねいろとテレビくんの声つきで、今年の仕事運を占えます。</p>
+          <span class="more">おみくじを引く →</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- プロフィール -->
+  <section id="profile">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no"><b>09</b>PROFILE</span>
         <h2>プロフィール</h2>
       </div>
       <div class="profile">
@@ -702,6 +730,7 @@ footer a{color:var(--muted);font-weight:700;text-decoration:none;padding:6px 0;d
       <a href="#services">できること</a>　
       <a href="#price">料金の目安</a>　
       <a href="#manga">漫画</a>　
+      <a href="#play">遊ぶ</a>　
       <a href="https://note.com/itobackoffice" target="_blank" rel="noopener">note</a>
     </span>
   </div>
@@ -774,7 +803,8 @@ footer a{color:var(--muted);font-weight:700;text-decoration:none;padding:6px 0;d
         { ep: "第1話", title: "毎日の仕事を書き出そう", dir: "manga01", from: 1, count: 5, note: "https://note.com/itobackoffice/n/n6824d4408537" },
         { ep: "第2話", title: "仕組み・AI・人に分けよう", dir: "manga02", from: 1, count: 5, note: "https://note.com/itobackoffice/n/nc3d04c66fe73" },
         { ep: "第3話", title: "最初に任せるのは1つだけ", dir: "manga03", from: 1, count: 5, note: "https://note.com/itobackoffice/n/nf5cbe6e6e1b9" },
-        { ep: "第4話", title: "見に行かずに、届けてもらおう", dir: "manga04", from: 0, count: 6, note: "https://note.com/itobackoffice/n/ncded54be7b66" }
+        { ep: "第4話", title: "見に行かずに、届けてもらおう", dir: "manga04", from: 0, count: 6, note: "https://note.com/itobackoffice/n/ncded54be7b66" },
+        { ep: "第5話", title: "静かなのは、止まってるから？", dir: "manga05", from: 0, count: 6, note: "https://note.com/itobackoffice/n/n587fdfcb4c59" }
       ]
     },
     {
@@ -787,14 +817,15 @@ footer a{color:var(--muted);font-weight:700;text-decoration:none;padding:6px 0;d
       episodes: [
         { ep: "第1話", title: "これ、できるでしょ？", dir: "jimuin01", from: 1, count: 5, note: "https://note.com/itobackoffice/n/n5a28f4102ec4" },
         { ep: "第2話", title: "16時に現金500万円", dir: "jimuin02", from: 1, count: 5, note: "https://note.com/itobackoffice/n/n7e0895db74d3" },
-        { ep: "第3話", title: "なんで気づかないんだ", dir: "jimuin03", from: 1, count: 5, note: "https://note.com/itobackoffice/n/n945f3d7354da" }
+        { ep: "第3話", title: "なんで気づかないんだ", dir: "jimuin03", from: 1, count: 5, note: "https://note.com/itobackoffice/n/n945f3d7354da" },
+        { ep: "第4話", title: "イケてる車を登録して", dir: "jimuin04", from: 0, count: 6, note: "https://note.com/itobackoffice/n/n4d692d419d8b" }
       ]
     }
   ];
 
   function pageSrc(ep, i){
     var n = ep.from + i;
-    return "assets/manga/" + ep.dir + "/" + (n < 10 ? "0" + n : n) + ".webp?v=20261217";
+    return "assets/manga/" + ep.dir + "/" + (n < 10 ? "0" + n : n) + ".webp?v=20261218";
   }
 
   /* リーダー */
